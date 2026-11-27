@@ -163,6 +163,12 @@
     // leaving the brand section back to the light scenes (scroll up or menu jump):
     // the card must exit with the dark wipe instead of lingering over the light page
     body.classList.toggle('leave-brand', prev >= 4 && prev <= 7 && next <= 3);
+    // v6: a jump that skips the brand section (footer/pages <-> intro/moments) must not show the dark
+    // brand layer wiping past on its way — hide it for the length of the transition
+    const skipBrand = prev >= 0 && ((prev >= 8 && next <= 3) || (prev <= 3 && next >= 8));
+    clearTimeout(go.skipT);
+    body.classList.toggle('skip-brand', skipBrand);
+    if (skipBrand) go.skipT = setTimeout(() => body.classList.remove('skip-brand'), 1800);
 
     const slidesOn = slides.map(el => el.classList.contains('on'));
     anims.forEach(({ el, steps }) => {
