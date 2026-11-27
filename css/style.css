@@ -838,3 +838,7 @@ html.is-mobile-root, html.is-mobile-root body { height: auto; overflow: visible;
 
 /* V6: jumping between the pages/footer and the intro/moments skips the brands — keep the dark brand layer out of sight */
 .skip-brand .zone-dark { opacity: 0 !important; }
+
+/* V6: going home, the moment boxes don't travel back to their start — they blur and fade out where they stand,
+   and only jump to the start position once they are invisible */
+.to-home .box { filter: blur(12px); transition: opacity .7s ease, filter .7s ease, top 0s .8s, left 0s .8s, transform 0s .8s; }
